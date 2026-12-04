@@ -81,7 +81,7 @@ struct AboutView: View {
                 .listRowBackground(Color(hex: "111111"))
 
                 Section {
-                    Link(destination: URL(string: "https://www.instagram.com/apoorvxi/")!) {
+                    Link(destination: URL(string: "https://www.instagram.com/quitallapp/")!) {
                         HStack {
                             Image(systemName: "camera.fill")
                                 .foregroundColor(gold)
@@ -89,7 +89,7 @@ struct AboutView: View {
                                 .font(.system(size: 15, weight: .medium, design: .serif))
                                 .foregroundColor(.white)
                             Spacer()
-                            Text(verbatim: "@apoorvxi")
+                            Text(verbatim: "@quitallapp")
                                 .font(.system(size: 13, design: .serif))
                                 .foregroundColor(gold.opacity(0.6))
                             Image(systemName: "arrow.up.right")
