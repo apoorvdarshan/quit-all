@@ -9,6 +9,10 @@ empty or duplicated section fails the release before anything is built.
 The App Store "What's New" text is separate: it lives in
 `store/metadata/ios/<locale>/whats_new.txt` (see `store/README.md`).
 
+## v1.2.5
+
+Quit All now has its own Instagram account, @quitallapp, and the About screen links to it. RevenueCat is updated to 5.105.0.
+
 ## v1.2.4
 
 Updated the developer’s Instagram link to @apoorvxi.
