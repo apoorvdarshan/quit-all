@@ -76,7 +76,7 @@ test("every page loads the footer's visitor count, hidden until it arrives, and 
     assert.match(markup, /<script type="module" src="\/assets\/visits\.js\?v=[0-9a-f]{10}"><\/script>/, file);
     assert.ok(markup.includes("<p data-visits hidden></p>"), file);
   }
-  assert.ok(cspSources().get("connect-src")?.includes("https://visits.apoorvdarshan.com"));
+  assert.ok(cspSources().get("connect-src")?.some((source) => source === "https://visits.apoorvdarshan.com"));
 });
 
 test("the CSP lets Cloudflare Web Analytics load its beacon and report, and allows nothing else new", () => {
