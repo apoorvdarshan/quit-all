@@ -52,6 +52,7 @@ export const privacy: LegalDocument = {
         "Klipy GIF API — Used to show online GIFs in SOS mode. Requests are routed through our Cloudflare API proxy so the Klipy API key is not shipped in the app. Search/category requests and standard request metadata may be processed to return GIF results.",
         "Cloudflare — Hosts quit-all.com and API proxy routes used for app configuration and Klipy requests. Server logs may include request URL, IP address, user agent, and timestamps for security and debugging.",
         "Visitor count — The website’s visitor count sets no cookies: your browser keeps only the date of its last counted visit in localStorage, and our counter at visits.apoorvdarshan.com keeps a running total of visits plus a salted hash of your IP address and browser, used only to avoid counting the same visitor twice within six hours.",
+        "Cloudflare Web Analytics — The website uses Cloudflare Web Analytics to see how many people visit and which pages they view. It sets no cookies, stores nothing on your device, and doesn’t follow you to other sites. We only see totals, such as page views, referring sites, countries, browser and device types, and page load times.",
         "Apple Local Notifications — Used for smart reminders at your configured risk times. Notification schedules are generated on device.",
       ],
     },

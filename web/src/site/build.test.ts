@@ -25,6 +25,20 @@ after(() => {
 
 const read = (file: string) => readFileSync(join(outDir, file), "utf8");
 
+// The sources of each directive in the site-wide Content-Security-Policy in _headers.
+const cspSources = () => {
+  const line = read("_headers")
+    .split("\n")
+    .find((entry) => entry.trim().startsWith("Content-Security-Policy:"));
+  assert.ok(line, "_headers sets a Content-Security-Policy");
+  const sources = new Map<string, string[]>();
+  for (const directive of line.trim().slice("Content-Security-Policy:".length).split(";")) {
+    const [name = "", ...values] = directive.trim().split(/\s+/);
+    sources.set(name, values);
+  }
+  return sources;
+};
+
 test("every page has metadata, one h1 and only working internal links", () => {
   assert.deepEqual(verifySite(outDir), []);
 });
@@ -62,7 +76,14 @@ test("every page loads the footer's visitor count, hidden until it arrives, and 
     assert.match(markup, /<script type="module" src="\/assets\/visits\.js\?v=[0-9a-f]{10}"><\/script>/, file);
     assert.ok(markup.includes("<p data-visits hidden></p>"), file);
   }
-  assert.match(read("_headers"), /connect-src 'self' https:\/\/visits\.apoorvdarshan\.com;/);
+  assert.ok(cspSources().get("connect-src")?.some((source) => source === "https://visits.apoorvdarshan.com"));
+});
+
+test("the CSP lets Cloudflare Web Analytics load its beacon and report, and allows nothing else new", () => {
+  const csp = cspSources();
+  assert.deepEqual(csp.get("script-src"), ["'self'", "https://static.cloudflareinsights.com"]);
+  assert.deepEqual(csp.get("connect-src"), ["'self'", "https://visits.apoorvdarshan.com", "https://cloudflareinsights.com"]);
+  assert.equal(csp.get("default-src")?.join(" "), "'self'");
 });
 
 test("the craving lines are real lines from the app's meme library", () => {
