@@ -81,7 +81,7 @@ ${meta.noindex ? "" : html`<link rel="canonical" href="${url}">`}
 <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets.css}">
-${(meta.scripts ?? []).map((name) => html`<script type="module" src="${assets.js[name] ?? ""}"></script>`)}
+${[...(meta.scripts ?? []), "visits"].map((name) => html`<script type="module" src="${assets.js[name] ?? ""}"></script>`)}
 ${meta.structuredData ?? []}
 </head>`;
 }
@@ -141,7 +141,10 @@ function footer() {
       </ul>
     </nav>
   </div>
-  <p class="wrap footer-legal">© 2026 Apoorv Darshan. Quit All is not medical advice or a replacement for professional help.</p>
+  <div class="wrap footer-legal">
+    <p>© 2026 Apoorv Darshan. Quit All is not medical advice or a replacement for professional help.</p>
+    <p data-visits hidden></p>
+  </div>
 </footer>`;
 }
 

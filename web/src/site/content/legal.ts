@@ -1,4 +1,4 @@
-// Privacy Policy and Terms of Service, unchanged from the previous site.
+// Privacy Policy and Terms of Service, carried over from the previous site.
 // **text** marks emphasis; in a list item, the part before " — " is its name.
 
 export type LegalSection = {
@@ -23,7 +23,7 @@ export const privacy: LegalDocument = {
   metaTitle: "Privacy Policy — Quit All",
   metaDescription:
     "Quit All Privacy Policy. Habit data stays on your device, no account required. Purchases are handled by Apple and RevenueCat; SOS GIFs use Klipy through a Cloudflare proxy. No ad tracking, no habit data sold.",
-  updated: "July 10, 2026",
+  updated: "December 15, 2026",
   sections: [
     {
       title: "Overview",
@@ -51,6 +51,7 @@ export const privacy: LegalDocument = {
         "RevenueCat — Used to manage purchase entitlements and refund-request handling. RevenueCat may receive an anonymous app user ID, product identifiers, transaction receipts, entitlement status, refund history, and app/device metadata needed to validate access and send Apple purchase context plus our refund preference. Quit All does not send your habit logs or relapse history to RevenueCat.",
         "Klipy GIF API — Used to show online GIFs in SOS mode. Requests are routed through our Cloudflare API proxy so the Klipy API key is not shipped in the app. Search/category requests and standard request metadata may be processed to return GIF results.",
         "Cloudflare — Hosts quit-all.com and API proxy routes used for app configuration and Klipy requests. Server logs may include request URL, IP address, user agent, and timestamps for security and debugging.",
+        "Visitor count — The website’s visitor count sets no cookies: your browser keeps only the date of its last counted visit in localStorage, and our counter at visits.apoorvdarshan.com keeps a running total of visits plus a salted hash of your IP address and browser, used only to avoid counting the same visitor twice within six hours.",
         "Apple Local Notifications — Used for smart reminders at your configured risk times. Notification schedules are generated on device.",
       ],
     },
