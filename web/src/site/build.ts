@@ -48,7 +48,7 @@ export function buildSite(outDir: string, lastModified = new Date().toISOString(
 
   const assets: Assets = {
     css: assetUrl("/assets/site.css"),
-    js: { craving: assetUrl("/assets/craving.js") },
+    js: { craving: assetUrl("/assets/craving.js"), visits: assetUrl("/assets/visits.js") },
   };
   const pages = renderPages(assets);
   for (const [file, markup] of pages) {

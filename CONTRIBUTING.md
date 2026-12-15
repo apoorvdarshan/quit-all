@@ -26,7 +26,7 @@ npm ci
 npm run dev    # http://localhost:8787
 ```
 
-Pages are TypeScript templates in `web/src/site/` (content in `web/src/site/content/`), rendered to plain HTML in `web/dist/` by `npm run build`; styles and the one page script live in `web/public/assets/`. `npm run dev` serves the built site and the API Worker in the Cloudflare Workers runtime. The KLIPY proxy needs a `KLIPY_API_KEY` secret; without one it answers with an error, which is fine for most site work.
+Pages are TypeScript templates in `web/src/site/` (content in `web/src/site/content/`), rendered to plain HTML in `web/dist/` by `npm run build`; styles and the page scripts live in `web/public/assets/`. `npm run dev` serves the built site and the API Worker in the Cloudflare Workers runtime. The KLIPY proxy needs a `KLIPY_API_KEY` secret; without one it answers with an error, which is fine for most site work.
 
 ## Code Style
 

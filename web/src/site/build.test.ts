@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -52,6 +52,17 @@ test("pages link the app, the legal pages, the source and the current social acc
     assert.ok(links.has(expected), `home page links ${expected}`);
   }
   assert.ok(![...links].some((link) => link?.includes("quitall_com")), "no link to the old Instagram account");
+});
+
+test("every page loads the footer's visitor count, hidden until it arrives, and the CSP lets it reach the counter", () => {
+  const pages = readdirSync(outDir).filter((file) => file.endsWith(".html"));
+  assert.ok(pages.length > 0);
+  for (const file of pages) {
+    const markup = read(file);
+    assert.match(markup, /<script type="module" src="\/assets\/visits\.js\?v=[0-9a-f]{10}"><\/script>/, file);
+    assert.ok(markup.includes("<p data-visits hidden></p>"), file);
+  }
+  assert.match(read("_headers"), /connect-src 'self' https:\/\/visits\.apoorvdarshan\.com;/);
 });
 
 test("the craving lines are real lines from the app's meme library", () => {

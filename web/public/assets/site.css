@@ -957,6 +957,10 @@ blockquote {
 }
 
 .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
   margin-top: 48px;
   color: rgba(168, 155, 136, 0.75);
 }
