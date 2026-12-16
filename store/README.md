@@ -11,7 +11,7 @@ flow. Two thin caller workflows pin it by commit SHA, with the version in a
 |----------|---------|--------------|
 | [`ios-release.yml`](../.github/workflows/ios-release.yml) | `vX.Y.Z` tag | release run; the tag must equal `MARKETING_VERSION` |
 | | **Run workflow** | validation only: archive, cloud-signed export and App Store Connect validation of the IPA, plus a read-only store plan. Never uploads |
-| [`store-checks.yml`](../.github/workflows/store-checks.yml) | pull requests and `main` pushes that touch store files, **Run workflow** | checks the store data, [`store-release.toml`](store-release.toml) and the callers against the pinned version. Never uploads |
+| [`store-checks.yml`](../.github/workflows/store-checks.yml) | **Run workflow** | checks the store data, [`store-release.toml`](store-release.toml) and the callers against the pinned version. Never uploads |
 
 **Nothing reaches the App Store unless its switch is on**, and merging never
 releases: only a tag push does. The callers are rendered by store-release

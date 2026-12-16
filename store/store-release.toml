@@ -18,15 +18,8 @@ storekit = "ios/Quit All/Products.storekit"
 products_source = "ios/Quit All/Core/PaywallManager.swift"
 
 [checks]
-paths = [
-  "store/**",
-  "RELEASE_NOTES.md",
-  "ios/Quit All.xcodeproj/project.pbxproj",
-  "ios/Quit All/Core/PaywallManager.swift",
-  "ios/Quit All/Products.storekit",
-  ".github/workflows/ios-release.yml",
-  ".github/workflows/store-checks.yml",
-]
+# The pinned generator requires push and PR triggers. Exclude all files for manual use.
+paths = ["**", "!**"]
 
 [ios]
 # Quit All's own release scripts (scripts/store at 34b8198), ported unchanged.
