@@ -17,8 +17,6 @@
 </p>
 
 <p align="center">
-  <a href="https://www.bestpractices.dev/projects/15503"><img src="https://www.bestpractices.dev/projects/15503/badge" alt="OpenSSF Best Practices"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/apoorvdarshan/quit-all"><img src="https://api.scorecard.dev/projects/github.com/apoorvdarshan/quit-all/badge" alt="OpenSSF Scorecard"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
@@ -114,9 +112,9 @@ bash scripts/test-ios.sh   # unit + UI tests on a temporary iPhone simulator (Xc
 cd web && npm test         # website tests, including fuzz tests for the KLIPY proxy and API routes
 ```
 
-`ios/QuitAllTests` covers streaks, milestones, savings, habit and relapse storage, craving patterns, the widget snapshot and the premium entitlement rule; `ios/QuitAllUITests` walks through onboarding, the paywall, Home, SOS, relapse, habits, stats and settings. Tests run offline: in Debug simulator builds the app has a test mode that never contacts RevenueCat, the App Store or KLIPY, never asks for notification permission and can't buy anything. The **iOS tests** workflow runs both suites on every pull request and push to `main` that changes the app. Details: [`docs/ios-testing.md`](docs/ios-testing.md).
+`ios/QuitAllTests` covers streaks, milestones, savings, habit and relapse storage, craving patterns, the widget snapshot and the premium entitlement rule; `ios/QuitAllUITests` walks through onboarding, the paywall, Home, SOS, relapse, habits, stats and settings. Tests run offline: in Debug simulator builds the app has a test mode that never contacts RevenueCat, the App Store or KLIPY, never asks for notification permission and can't buy anything. The **iOS tests** workflow runs both suites on demand and before each release tag build. Details: [`docs/ios-testing.md`](docs/ios-testing.md).
 
-The **Web** workflow lints, type-checks, tests and builds the site, then smoke-tests the built pages and API Worker. Its fast-check property tests check that the KLIPY proxy never leaks or loses its server-side key, never leaves the KLIPY origin and never forwards client credentials. They run 1,000 cases per property on each change and 50,000 weekly. **CodeQL** scans the Swift app, website and workflows, **Dependency review** blocks pull requests that add vulnerable dependencies, and **OpenSSF Scorecard** reviews the repository's supply-chain security weekly.
+The **Web** workflow lints, type-checks, tests and builds the site, then smoke-tests the built pages and API Worker. Its fast-check property tests check that the KLIPY proxy never leaks or loses its server-side key, never leaves the KLIPY origin and never forwards client credentials. They run 1,000 cases per property by default. Select the extended run for 50,000 cases.
 
 ### Releases
 
@@ -132,7 +130,6 @@ GitHub Actions builds, signs and uploads the App Store binary — Xcode Cloud's 
 ## Contributing and security
 
 - **Contributing:** [`CONTRIBUTING.md`](CONTRIBUTING.md) — setup, tests and pull requests
-- **Code of conduct:** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
 - **Security:** report vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md)
 
 ## License

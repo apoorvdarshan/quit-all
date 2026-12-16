@@ -2,9 +2,7 @@
 
 The **iOS tests** GitHub Actions workflow builds the Debug app for an iPhone
 simulator and runs both `QuitAllTests` (unit) and `QuitAllUITests` (UI) on the
-hosted `xcode-27` runner. It runs for pull requests and pushes to `main` that
-change the app, its tests or project, the runner script or the workflow, and on
-demand. The iOS Release workflow runs it before every tag build. It never
+hosted `xcode-27` runner. Run it on demand. The iOS Release workflow runs it before every tag build. It never
 archives, uploads or submits an app.
 
 ## Run locally

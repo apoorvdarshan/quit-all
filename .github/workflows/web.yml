@@ -2,37 +2,19 @@
 # tests for the KLIPY proxy and the Worker routes), the static site build with
 # its link and metadata checks, and a smoke test of the built site and Worker in
 # the local Workers runtime. Never deploys.
-#
-# Pull requests and pushes that change web/ run 1,000 fuzz cases per property;
-# the weekly scheduled run uses 50,000.
 
 name: Web
 
 on:
-  pull_request:
-    paths:
-      - 'web/**'
-      - 'ios/Quit All/Memes/MemeData.swift'
-      - '.github/workflows/web.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'web/**'
-      - 'ios/Quit All/Memes/MemeData.swift'
-      - '.github/workflows/web.yml'
-  schedule:
-    # Weekly on Wednesdays.
-    - cron: '23 3 * * 3'
   workflow_dispatch:
+    inputs:
+      extended:
+        description: Run 50,000 cases per property instead of 1,000
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-
-# A newer push to a pull request supersedes its older run. Pushes to main,
-# scheduled and manual runs each keep their own run and are never cancelled.
-concurrency:
-  group: web-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   web:
@@ -71,7 +53,7 @@ jobs:
 
       - name: Tests and fuzzing
         env:
-          FUZZ_RUNS: ${{ github.event_name == 'schedule' && '50000' || '1000' }}
+          FUZZ_RUNS: ${{ inputs.extended && '50000' || '1000' }}
         run: npm test
 
       - name: Build the static site (fails on broken links or missing metadata)

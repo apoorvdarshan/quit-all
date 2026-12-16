@@ -4,36 +4,11 @@ name: iOS tests
 # never archives, uploads or submits anything. The iOS Release workflow calls it
 # before a tag build, so a release is always built from a tested commit.
 on:
-  pull_request:
-    paths:
-      - 'ios/**'
-      - '!ios/**/*.md'
-      - '!ios/screenshots/**'
-      - '!ios/logo.png'
-      - '!ios/Quit All.xcodeproj/xcuserdata/**'
-      - 'scripts/test-ios.sh'
-      - '.github/workflows/ios-tests.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'ios/**'
-      - '!ios/**/*.md'
-      - '!ios/screenshots/**'
-      - '!ios/logo.png'
-      - '!ios/Quit All.xcodeproj/xcuserdata/**'
-      - 'scripts/test-ios.sh'
-      - '.github/workflows/ios-tests.yml'
   workflow_dispatch:
   workflow_call:
 
 permissions:
   contents: read
-
-# A newer push to a pull request supersedes its older run. Pushes to main and
-# release callers each keep their own run and are never cancelled.
-concurrency:
-  group: ios-tests-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ios-tests:

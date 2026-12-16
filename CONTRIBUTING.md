@@ -8,8 +8,6 @@ Thanks for your interest in contributing! Quit All is an iOS app for quitting ha
 
 Bug reports, feature ideas and pull requests are welcome.
 
-Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you agree to uphold it.
-
 ## Getting Started (iOS)
 
 1. Fork the repository and clone your fork
@@ -59,19 +57,17 @@ python3 -I -u ../store-release/run.py --app-root . config check --files
 
 The website tests include fast-check property tests for the KLIPY proxy that run 1,000 generated cases per property. A failure prints a seed and a shrunk counterexample; rerun it with `FUZZ_SEED=<seed> npm test`, or raise `FUZZ_RUNS` for a longer run.
 
-GitHub Actions runs these checks automatically:
+Run these checks manually in GitHub Actions:
 
-- **iOS tests** — unit and UI tests for pull requests and pushes that change the app
-- **Web** — lint, type check, tests, build and a smoke test for changes under `web/`, plus a weekly longer fuzzing run
-- **Store checks** — store data, `store/store-release.toml` and the release callers checked against the pinned [store-release](https://github.com/apoorvdarshan/store-release) version, for changes to the store files or release workflows
-- **CodeQL** and **Dependency review** — static analysis and vulnerable-dependency checks on every pull request; CodeQL analyzes the Swift app weekly and for each release tag
-- **OpenSSF Scorecard** — weekly supply-chain security review
+- **iOS tests** — unit and UI tests on demand and before each release tag build
+- **Web** — lint, type check, tests, build and a smoke test for `web/`, with an optional longer fuzzing run
+- **Store checks** — store data, `store/store-release.toml` and the release callers checked against the pinned [store-release](https://github.com/apoorvdarshan/store-release) version
 
 ## Pull Requests
 
-1. Create a branch from `main`; `main` only accepts changes through pull requests
+1. Create a branch from `main`
 2. Keep changes focused — one feature or fix per pull request
-3. Make sure the required checks pass and resolve review conversations
+3. Make sure the relevant checks pass and resolve review conversations
 4. Explain **why** the change is needed, not just what it does
 
 ## Release notes
